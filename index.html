@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>سؤال مهم 😏</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #111;
+  color: white;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* السؤال */
+#container {
+  padding-top: 80px;
+}
+
+/* الأزرار */
+button {
+  padding: 15px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.good { background: #00c853; color: white; }
+.bad { background: #d50000; color: white; }
+
+/* الفيديو */
+#videoContainer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: black;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#videoContainer video {
+  width: 90vw;
+  max-width: 420px;
+  border-radius: 15px;
+}
+
+/* الكلام في النص */
+#overlayText {
+  margin-top: 20px;
+  font-size: 32px; /* 👈 كبرنا الخط */
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+  <h1>أنا طيوب ولا شرير؟ 😈</h1>
+  <button class="good" onclick="good()">طيوب 😇</button>
+  <button class="bad" onclick="bad()">شرير 😈</button>
+</div>
+
+<div id="videoContainer">
+  <video id="vid" muted>
+    <source src="hit.mp4" type="video/mp4">
+  </video>
+
+  <div id="overlayText">😤💨 هنعيد السؤال تاني!</div>
+</div>
+
+<script>
+
+function bad() {
+  const container = document.getElementById("container");
+  const videoBox = document.getElementById("videoContainer");
+  const video = document.getElementById("vid");
+
+  container.style.display = "none";
+  videoBox.style.display = "flex";
+
+  video.currentTime = 0;
+  video.play();
+
+  setTimeout(() => {
+    videoBox.style.display = "none";
+    container.style.display = "block";
+  }, 3500);
+}
+
+function good() {
+  document.getElementById("container").innerHTML =
+  "😤❤️ أيوه كدا ناس تخاف متختشيش<br><br>💖 بعشق امك بحبك يا كوتييي 💖";
+}
+
+</script>
+
+</body>
+</html>
